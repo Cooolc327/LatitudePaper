@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:LatitudePaper}",
+            "name": "Debug LatitudeWallCLI",
+            "target": "LatitudeWallCLI",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug LatitudeWallCLI"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:LatitudePaper}",
+            "name": "Release LatitudeWallCLI",
+            "target": "LatitudeWallCLI",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release LatitudeWallCLI"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:LatitudePaper}",
+            "name": "Debug LatitudeWallMenuBar",
+            "target": "LatitudeWallMenuBar",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug LatitudeWallMenuBar"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:LatitudePaper}",
+            "name": "Release LatitudeWallMenuBar",
+            "target": "LatitudeWallMenuBar",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release LatitudeWallMenuBar"
+        }
+    ]
+}
