@@ -5,40 +5,40 @@
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:LatitudePaper}",
-            "name": "Debug LatitudeWallCLI",
-            "target": "LatitudeWallCLI",
+            "name": "Debug LatitudePaperCLI",
+            "target": "LatitudePaperCLI",
             "configuration": "debug",
-            "preLaunchTask": "swift: Build Debug LatitudeWallCLI"
+            "preLaunchTask": "swift: Build Debug LatitudePaperCLI"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:LatitudePaper}",
-            "name": "Release LatitudeWallCLI",
-            "target": "LatitudeWallCLI",
+            "name": "Release LatitudePaperCLI",
+            "target": "LatitudePaperCLI",
             "configuration": "release",
-            "preLaunchTask": "swift: Build Release LatitudeWallCLI"
+            "preLaunchTask": "swift: Build Release LatitudePaperCLI"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:LatitudePaper}",
-            "name": "Debug LatitudeWallMenuBar",
-            "target": "LatitudeWallMenuBar",
+            "name": "Debug LatitudePaperMenuBar",
+            "target": "LatitudePaperMenuBar",
             "configuration": "debug",
-            "preLaunchTask": "swift: Build Debug LatitudeWallMenuBar"
+            "preLaunchTask": "swift: Build Debug LatitudePaperMenuBar"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:LatitudePaper}",
-            "name": "Release LatitudeWallMenuBar",
-            "target": "LatitudeWallMenuBar",
+            "name": "Release LatitudePaperMenuBar",
+            "target": "LatitudePaperMenuBar",
             "configuration": "release",
-            "preLaunchTask": "swift: Build Release LatitudeWallMenuBar"
+            "preLaunchTask": "swift: Build Release LatitudePaperMenuBar"
         }
     ]
 }

@@ -15,7 +15,7 @@ public final class GIBSClient {
 
     public func makeURL(for request: GIBSImageRequest) throws -> URL {
         guard var components = URLComponents(url: endpoint, resolvingAgainstBaseURL: false) else {
-            throw LatitudeWallError.invalidURL
+            throw LatitudePaperError.invalidURL
         }
 
         components.queryItems = [
@@ -33,7 +33,7 @@ public final class GIBSClient {
         ]
 
         guard let url = components.url else {
-            throw LatitudeWallError.invalidURL
+            throw LatitudePaperError.invalidURL
         }
 
         return url
@@ -45,11 +45,11 @@ public final class GIBSClient {
 
         if let httpResponse = response as? HTTPURLResponse,
            !(200...299).contains(httpResponse.statusCode) {
-            throw LatitudeWallError.httpStatus(httpResponse.statusCode)
+            throw LatitudePaperError.httpStatus(httpResponse.statusCode)
         }
 
         guard NSImage(data: data) != nil else {
-            throw LatitudeWallError.imageDecodeFailed
+            throw LatitudePaperError.imageDecodeFailed
         }
 
         return data
@@ -97,9 +97,9 @@ public final class GIBSClient {
         }
 
         if !attemptErrors.isEmpty {
-            throw LatitudeWallError.noImageFoundWithErrors(attemptErrors)
+            throw LatitudePaperError.noImageFoundWithErrors(attemptErrors)
         }
 
-        throw LatitudeWallError.noImageFound(attemptedDates)
+        throw LatitudePaperError.noImageFound(attemptedDates)
     }
 }

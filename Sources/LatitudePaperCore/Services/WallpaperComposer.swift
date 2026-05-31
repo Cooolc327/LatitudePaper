@@ -12,7 +12,7 @@ public final class WallpaperComposer {
         outputURL: URL
     ) throws -> URL {
         guard !tiles.isEmpty else {
-            throw LatitudeWallError.composeFailed
+            throw LatitudePaperError.composeFailed
         }
 
         try FileManager.default.createDirectory(
@@ -30,7 +30,7 @@ public final class WallpaperComposer {
             space: colorSpace,
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
         ) else {
-            throw LatitudeWallError.composeFailed
+            throw LatitudePaperError.composeFailed
         }
 
         context.setFillColor(CGColor(red: 0.02, green: 0.025, blue: 0.03, alpha: 1))
@@ -59,7 +59,7 @@ public final class WallpaperComposer {
         }
 
         guard let outputImage = context.makeImage() else {
-            throw LatitudeWallError.composeFailed
+            throw LatitudePaperError.composeFailed
         }
 
         let bitmap = NSBitmapImageRep(cgImage: outputImage)
@@ -67,7 +67,7 @@ public final class WallpaperComposer {
             using: .jpeg,
             properties: [.compressionFactor: 0.92]
         ) else {
-            throw LatitudeWallError.composeFailed
+            throw LatitudePaperError.composeFailed
         }
 
         try jpegData.write(to: outputURL, options: .atomic)

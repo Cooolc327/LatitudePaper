@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct LatitudeWallMenuBarApp: App {
+struct LatitudePaperMenuBarApp: App {
     @StateObject private var viewModel = MenuBarViewModel()
 
     var body: some Scene {
-        MenuBarExtra("LatitudeWall", systemImage: "globe.americas.fill") {
+        MenuBarExtra("LatitudePaper", systemImage: "globe.americas.fill") {
             MenuBarContentView(viewModel: viewModel)
                 .frame(width: 360)
         }

@@ -1,6 +1,6 @@
 import Foundation
 
-public enum LatitudeWallError: LocalizedError {
+public enum LatitudePaperError: LocalizedError {
     case invalidLatitude(Double)
     case invalidTileCount(Int)
     case invalidURL

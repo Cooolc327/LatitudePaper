@@ -29,13 +29,19 @@ swift run LatitudePaperCLI --latitude 31.23 --tiles 8
 The output is written to:
 
 ```text
-~/Library/Application Support/LatitudeWall/wallpaper.jpg
+~/Library/Application Support/LatitudePaper/wallpaper.jpg
 ```
 
 To apply it as the current desktop wallpaper:
 
 ```bash
 swift run LatitudePaperCLI --latitude 31.23 --tiles 8 --set
+```
+
+To keep refreshing automatically and applying the wallpaper:
+
+```bash
+swift run LatitudePaperCLI --latitude 31.23 --tiles 8 --watch --refresh-minutes 5
 ```
 
 Useful options:
@@ -47,7 +53,9 @@ Useful options:
 --fallback-days 3
 --layout grid
 --layout horizontal
---output /tmp/latitude-wall.jpg
+--output /tmp/latitude-paper.jpg
+--watch
+--refresh-minutes 5
 --set
 ```
 

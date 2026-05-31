@@ -5,7 +5,7 @@ public struct LongitudeSampler: Sendable {
 
     public func sampleLongitudes(count: Int) throws -> [Double] {
         guard count > 0 else {
-            throw LatitudeWallError.invalidTileCount(count)
+            throw LatitudePaperError.invalidTileCount(count)
         }
 
         let step = 360.0 / Double(count)
@@ -21,7 +21,7 @@ public struct LongitudeSampler: Sendable {
         longitudeSpan: Double
     ) throws -> GeoBounds {
         guard (-90.0...90.0).contains(latitude) else {
-            throw LatitudeWallError.invalidLatitude(latitude)
+            throw LatitudePaperError.invalidLatitude(latitude)
         }
 
         let halfLatitude = latitudeSpan / 2.0

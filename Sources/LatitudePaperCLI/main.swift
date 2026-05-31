@@ -1,9 +1,9 @@
 import Darwin
 import Foundation
-import LatitudeWallCore
+import LatitudePaperCore
 
 @main
-struct LatitudeWallCLI {
+struct LatitudePaperCLI {
     static func main() async {
         do {
             let options = try CLIOptions.parse(CommandLine.arguments)
@@ -18,45 +18,66 @@ struct LatitudeWallCLI {
                 exit(EXIT_FAILURE)
             }
 
+            let canvas = WallpaperCanvas.currentScreen()
             let settings = WallpaperSettings(
                 latitude: latitude,
                 tileCount: options.tileCount,
                 requestedDate: options.date ?? Date(),
                 fallbackDays: options.fallbackDays,
                 layer: options.layer,
+                canvas: canvas,
                 layoutStyle: options.layoutStyle,
                 outputURL: options.outputURL ?? WallpaperSettings.defaultOutputURL()
             )
 
             let pipeline = WallpaperPipeline()
-            let result: WallpaperResult
 
-            if options.shouldSetWallpaper {
-                result = try await pipeline.generateAndSet(settings: settings)
+            if options.shouldWatch {
+                while true {
+                    let result = try await pipeline.generateAndSet(settings: settings)
+                    printResult(result, settings: settings, didSetWallpaper: true)
+                    try await Task.sleep(nanoseconds: options.refreshIntervalNanoseconds)
+                }
             } else {
-                result = try await pipeline.generate(settings: settings)
-            }
+                let result: WallpaperResult
+                let didSetWallpaper = options.shouldSetWallpaper
 
-            print("Generated wallpaper: \(result.outputURL.path)")
-            print("Tiles: \(result.tiles.count)")
-            print("Layer: \(settings.layer.rawValue)")
-            print("Dates: \(Set(result.tiles.map { DateFormatting.gibsDayString(from: $0.date) }).sorted().joined(separator: ", "))")
+                if didSetWallpaper {
+                    result = try await pipeline.generateAndSet(settings: settings)
+                } else {
+                    result = try await pipeline.generate(settings: settings)
+                }
 
-            if options.shouldSetWallpaper {
-                print("Applied wallpaper to current desktop screen(s).")
+                printResult(result, settings: settings, didSetWallpaper: didSetWallpaper)
             }
         } catch {
-            fputs("LatitudeWall error: \(error.localizedDescription)\n", stderr)
+            fputs("LatitudePaper error: \(error.localizedDescription)\n", stderr)
             exit(EXIT_FAILURE)
+        }
+    }
+
+    private static func printResult(
+        _ result: WallpaperResult,
+        settings: WallpaperSettings,
+        didSetWallpaper: Bool
+    ) {
+        print("Generated wallpaper: \(result.outputURL.path)")
+        print("Canvas: \(settings.canvas.width)x\(settings.canvas.height)")
+        print("Tiles: \(result.tiles.count)")
+        print("Layer: \(settings.layer.rawValue)")
+        print("Dates: \(Set(result.tiles.map { DateFormatting.gibsDayString(from: $0.date) }).sorted().joined(separator: ", "))")
+
+        if didSetWallpaper {
+            print("Applied wallpaper to current desktop screen(s).")
         }
     }
 
     private static func printHelp() {
         print("""
-        LatitudeWall
+        LatitudePaper
 
         Usage:
-          swift run LatitudeWallCLI --latitude 31.23 [options]
+          swift run LatitudePaperCLI --latitude 31.23 [options]
 
         Options:
           --latitude <value>       Required. Latitude between -90 and 90.
@@ -67,10 +88,12 @@ struct LatitudeWallCLI {
           --layout <grid|horizontal>
           --output <path>          Output wallpaper path.
           --set                    Apply the generated image as desktop wallpaper.
+          --watch                  Keep refreshing and applying the wallpaper.
+          --refresh-minutes <n>    Refresh interval for --watch. Default: 5.
           --help
 
         Example:
-          swift run LatitudeWallCLI --latitude 31.23 --tiles 8 --set
+          swift run LatitudePaperCLI --latitude 31.23 --tiles 8 --watch
         """)
     }
 }
@@ -84,7 +107,13 @@ private struct CLIOptions {
     var layoutStyle: WallpaperLayoutStyle = .grid
     var outputURL: URL?
     var shouldSetWallpaper = false
+    var shouldWatch = false
+    var refreshMinutes = 5
     var showHelp = false
+
+    var refreshIntervalNanoseconds: UInt64 {
+        UInt64(max(5, refreshMinutes) * 60) * 1_000_000_000
+    }
 
     static func parse(_ arguments: [String]) throws -> CLIOptions {
         var options = CLIOptions()
@@ -114,6 +143,11 @@ private struct CLIOptions {
                 options.outputURL = URL(fileURLWithPath: rawValue)
             case "--set":
                 options.shouldSetWallpaper = true
+            case "--watch":
+                options.shouldWatch = true
+                options.shouldSetWallpaper = true
+            case "--refresh-minutes":
+                options.refreshMinutes = Int(try value(after: argument, in: arguments, at: &index)) ?? options.refreshMinutes
             case "--help", "-h":
                 options.showHelp = true
             default:

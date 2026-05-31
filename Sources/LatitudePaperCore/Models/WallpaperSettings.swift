@@ -1,5 +1,9 @@
 import Foundation
 
+#if canImport(AppKit)
+import AppKit
+#endif
+
 public struct WallpaperCanvas: Equatable, Sendable {
     public var width: Int
     public var height: Int
@@ -10,6 +14,20 @@ public struct WallpaperCanvas: Equatable, Sendable {
     }
 
     public static let defaultMacBook = WallpaperCanvas(width: 3024, height: 1964)
+
+    @MainActor
+    public static func currentScreen() -> WallpaperCanvas {
+        #if canImport(AppKit)
+        if let screen = NSScreen.main ?? NSScreen.screens.first {
+            let scale = screen.backingScaleFactor
+            let width = max(1, Int((screen.frame.width * scale).rounded()))
+            let height = max(1, Int((screen.frame.height * scale).rounded()))
+            return WallpaperCanvas(width: width, height: height)
+        }
+        #endif
+
+        return .defaultMacBook
+    }
 }
 
 public enum WallpaperLayoutStyle: String, CaseIterable, Identifiable, Sendable {
@@ -67,7 +85,7 @@ public struct WallpaperSettings: Sendable {
         ).first ?? FileManager.default.homeDirectoryForCurrentUser
 
         return appSupport
-            .appendingPathComponent("LatitudeWall", isDirectory: true)
+            .appendingPathComponent("LatitudePaper", isDirectory: true)
             .appendingPathComponent("wallpaper.jpg")
     }
 }

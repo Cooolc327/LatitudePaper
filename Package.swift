@@ -3,39 +3,39 @@
 import PackageDescription
 
 let package = Package(
-    name: "LatitudeWall",
+    name: "LatitudePaper",
     platforms: [
         .macOS(.v14)
     ],
     products: [
         .library(
-            name: "LatitudeWallCore",
-            targets: ["LatitudeWallCore"]
+            name: "LatitudePaperCore",
+            targets: ["LatitudePaperCore"]
         ),
         .executable(
-            name: "LatitudeWallCLI",
-            targets: ["LatitudeWallCLI"]
+            name: "LatitudePaperCLI",
+            targets: ["LatitudePaperCLI"]
         ),
         .executable(
-            name: "LatitudeWallMenuBar",
-            targets: ["LatitudeWallMenuBar"]
+            name: "LatitudePaperMenuBar",
+            targets: ["LatitudePaperMenuBar"]
         )
     ],
     targets: [
         .target(
-            name: "LatitudeWallCore"
+            name: "LatitudePaperCore"
         ),
         .executableTarget(
-            name: "LatitudeWallCLI",
-            dependencies: ["LatitudeWallCore"]
+            name: "LatitudePaperCLI",
+            dependencies: ["LatitudePaperCore"]
         ),
         .executableTarget(
-            name: "LatitudeWallMenuBar",
-            dependencies: ["LatitudeWallCore"]
+            name: "LatitudePaperMenuBar",
+            dependencies: ["LatitudePaperCore"]
         ),
         .testTarget(
-            name: "LatitudeWallCoreTests",
-            dependencies: ["LatitudeWallCore"]
+            name: "LatitudePaperCoreTests",
+            dependencies: ["LatitudePaperCore"]
         )
     ]
 )

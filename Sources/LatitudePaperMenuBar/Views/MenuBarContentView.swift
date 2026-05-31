@@ -1,4 +1,4 @@
-import LatitudeWallCore
+import LatitudePaperCore
 import SwiftUI
 
 struct MenuBarContentView: View {
@@ -8,7 +8,7 @@ struct MenuBarContentView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Image(systemName: "globe.americas.fill")
-                Text("LatitudeWall")
+                Text("LatitudePaper")
                     .font(.headline)
             }
 
@@ -23,6 +23,15 @@ struct MenuBarContentView: View {
                 }
             }
             .pickerStyle(.segmented)
+
+            Toggle("Auto refresh", isOn: $viewModel.autoRefreshEnabled)
+
+            Stepper(
+                "Every \(viewModel.refreshIntervalMinutes) min",
+                value: $viewModel.refreshIntervalMinutes,
+                in: 5...180,
+                step: 5
+            )
 
             Button {
                 viewModel.refreshNow()

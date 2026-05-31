@@ -1,5 +1,5 @@
 import XCTest
-@testable import LatitudeWallCore
+@testable import LatitudePaperCore
 
 final class LongitudeSamplerTests: XCTestCase {
     func testSamplesRequestedCount() throws {
